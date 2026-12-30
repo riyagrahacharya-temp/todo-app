@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    :root { color-scheme: light dark; --line: #8886; --accent: #2f6f5e; }
+    body { font-family: Georgia, serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+    h1 { border-bottom: 3px solid var(--accent); padding-bottom: .5rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; gap: .5rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    .done span { text-decoration: line-through; opacity: .5; }
+    .add { display: flex; gap: .5rem; }
+    .add input { flex: 1; }
+    input, button { font: inherit; padding: .4rem .7rem; }
+  </style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <form class="add" method="post" action="/add">
+    <input name="text" placeholder="What needs doing?" required maxlength="200">
+    <button>Add task</button>
+  </form>
+  <ul>
+    {% for t in todos %}
+    <li class="{{ 'done' if t.done }}">
+      <span>{{ t.text }}</span>
+      <form method="post" action="/toggle/{{ t.id }}"><button>{{ 'Undo' if t.done else 'Done' }}</button></form>
+      <form method="post" action="/delete/{{ t.id }}"><button>Delete</button></form>
+    </li>
+    {% else %}
+    <li>No tasks yet. Add your first one above.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

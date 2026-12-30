@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    image: todo-app:1.0
+    ports:
+      - "8080:5000"
+    environment:
+      APP_TITLE: "My tasks for today"
+    volumes:
+      - todo_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  todo_data:
